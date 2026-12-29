@@ -22,12 +22,13 @@ jobs:
       - name: Prepare Project & Photos
         run: |
           bash setup1.sh
-          bash setup2.sh || true
           bash ui1.sh
           bash ui2.sh
-          bash v11_places.sh
-          bash v11_history.sh
-          bash v11_updater.sh
+          bash fix1.sh
+          bash fix2.sh
+          bash fix3.sh
+          bash fix4.sh
+          bash fix5.sh
       - name: Build Debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
