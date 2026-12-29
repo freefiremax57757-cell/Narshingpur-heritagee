@@ -28,12 +28,13 @@ jobs:
           bash fix2.sh
           bash fix3.sh
           bash fix4.sh
-          bash fix5.sh
-          bash glass1.sh
-          bash glass2.sh
-          bash glass3.sh
-          bash glass4.sh
-          bash glass5.sh
+          bash realglass1.sh
+          bash realglass2.sh
+          bash realglass3.sh
+          bash realglass4.sh
+          bash realglass5.sh
+          bash realglass6.sh
+          bash realglass7.sh
       - name: Build Debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
