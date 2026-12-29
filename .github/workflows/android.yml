@@ -27,6 +27,7 @@ jobs:
           bash ui2.sh
           bash v11_places.sh
           bash v11_history.sh
+          bash v11_updater.sh
       - name: Build Debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
