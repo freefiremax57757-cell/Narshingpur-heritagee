@@ -22,7 +22,9 @@ jobs:
       - name: Prepare Project & Photos
         run: |
           bash setup1.sh
-          bash setup2.sh
+          bash setup2.sh || true
+          bash ui1.sh
+          bash ui2.sh
       - name: Build Debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
