@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PKG="app/src/main/java/com/narshingpur/heritage/data"
+
+cat > "$PKG/TimelinePeopleData.kt" <<'EOF'
+package com.narshingpur.heritage.data
+
+val timelineItems = listOf(
+    TimelineEntry(L("୧୧ଶ ଶତାବ୍ଦୀ", "11वीं सदी", "11th Century", "11th Century"), L("ବାଣେଶ୍ୱରନାସୀ ପ୍ରତ୍ନତତ୍ତ୍ୱ", "बाणेश्वरनासी पुरातत्व", "Baneswaranasi Era", "Baneswaranasi archaeology"), L("ପଦମାଳ ନିକଟରୁ ୧୧ଶ ଶତାବ୍ଦୀର ପଦ୍ମପାଣି ଓ ତାରା ବୌଦ୍ଧ ମୂର୍ତ୍ତି ଆବିଷ୍କୃତ।", "पद्मपाणि और तारा की 11वीं सदी की बौद्ध प्रतिमाएँ मिलीं।", "11th-century Padmapani aur Tara sculptures mile.", "11th-century Buddhist sculptures documented."), "baneswar_01", "Orissa Review (2005)", Status.DOCUMENTED),
+    TimelineEntry(L("୧୩ଶ ଶତାବ୍ଦୀ (କିମ୍ବଦନ୍ତୀ)", "13वीं सदी (लोककथा)", "13th Century (Legend)", "13th Century"), L("ନରସିଂହ ଓ ଧର୍ମ ସିଂହଙ୍କ କଥା", "नरसिंह व धर्म सिंह कथा", "Founding Legend", "Founding legend"), L("ଧର୍ମ ସିଂହ ଦୁଇ କନ୍ଧ ସର୍ଦ୍ଦାର ନରସିଂହ ଓ ପୋରୋଙ୍କୁ ପରାସ୍ତ କରିଥିବା ଲୋକକଥା (ଅଭିଲେଖ ନାହିଁ)।", "धर्म सिंह द्वारा नरसिंह व पोरो को हराने की लोककथा।", "Oral legend of Dharma Singh, Narsingh aur Poro.", "Oral legend; no early farmans survive."), null, "Imperial Gazetteer (1908)", Status.ORAL),
+    TimelineEntry(L("୧୬୭୧ – ୧୭୦୧", "1671 – 1701", "1671 – 1701 CE", "1671 – 1701 CE"), L("ରାଜା ମାନ୍ଦାରଧର ହରିଚନ୍ଦନ", "राजा मांदारधर हरिचंदन", "Raja Mandardhar", "Raja Mandardhar"), L("ପ୍ରମାଣିତ ଶାସକ କ୍ରମର ପ୍ରଥମ ନଥିଭୁକ୍ତ ରାଜା।", "प्रमाणित वंशावली में प्रथम अभिलेखित शासक।", "First recorded ruler in chronology.", "First ruler in documented chronology."), "rajabati_01", "Cuttack Gazetteer (1993)", Status.DOCUMENTED),
+    TimelineEntry(L("୧୮୭୮ – ୧୯୦୧", "1878 – 1901", "1878 – 1901", "1878 – 1901"), L("୧୮୭୮ ଅସନ୍ତୋଷ ଓ ୧୯୦୧ ଜନଗଣନା", "1878 असंतोष व 1901 जनगणना", "1878 & 1901 Records", "1878 & 1901"), L("୧୮୭୮ ଅସନ୍ତୋଷ; ୧୯୦୧ ରେ ୧୯୯ ବର୍ଗ ମାଇଲ୍ ଓ ୩୯,୬୧୩ ଜନସଂଖ୍ୟା ନଥିଭୁକ୍ତ।", "1878 अशांति; 1901 में 199 वर्ग मील व 39,613 जनसंख्या दर्ज।", "1878 unrest aur 1901 census (39,613 pop).", "1878 unrest; 1901 census 39,613."), null, "Imperial Gazetteer (1908)", Status.DOCUMENTED),
+    TimelineEntry(L("୧୯୩୭ – ୧୯୩୯", "1937 – 1939", "1937 – 1939", "1937 – 1939"), L("'ବି' ଶ୍ରେଣୀ ଓ ପ୍ରଜାମଣ୍ଡଳ", "'B' श्रेणी व प्रजामंडल", "Prajamandal Movement", "Prajamandal"), L("ବେଠି ଓ କର ବିରୁଦ୍ଧରେ ପ୍ରଜାମଣ୍ଡଳ ଆନ୍ଦୋଳନ।", "बेठी व कर के विरुद्ध प्रजामंडल आंदोलन।", "Prajamandal agitation against bethi.", "Prajamandal agitation against bethi."), null, "Orissa Review", Status.DOCUMENTED),
+    TimelineEntry(L("୧୯୪୭", "1947", "Early 1947", "Early 1947"), L("ଶହୀଦ ଚକ୍ରଧର ଜେନା", "शहीद चक्रधर जेना", "Martyr Chakradhar Jena", "Chakradhar Jena"), L("ଶ୍ୟାମସୁନ୍ଦରପୁରର ଚକ୍ରଧର ଜେନା ଲୋକଗୀତ ଦ୍ୱାରା ଜନଜାଗରଣ କରି ପୋଲିସ ଗୁଳିରେ ଶହୀଦ ହେଲେ।", "श्यामसुंदरपुर के चक्रधर जेना 1947 पुलिस गोलीबारी में शहीद हुए।", "Shyamsundarpur ke Chakradhar Jena 1947 mein shaheed hue.", "Chakradhar Jena died in 1947 police firing."), null, "Ministry of Culture, Govt of India", Status.DOCUMENTED),
+    TimelineEntry(L("୧ ଜାନୁଆରୀ ୧୯୪୮", "1 जनवरी 1948", "1 January 1948", "1 Jan 1948"), L("ଭାରତୀୟ ସଂଘରେ ମିଶ୍ରଣ", "भारतीय संघ में विलय", "Indian Union Merger", "Merger with India"), L("ରାଜା ଅନନ୍ତ ନାରାୟଣ ଭାରତରେ ମିଶ୍ରଣ ପତ୍ରରେ ସ୍ୱାକ୍ଷର କଲେ।", "राजा अनंत नारायण ने विलय पर हस्ताक्षर किए।", "Raja Ananta Narayan signed accession.", "Acceded to the Indian Union."), "rajabati_01", "Cuttack Gazetteer (1993)", Status.DOCUMENTED),
+)
+
+val personItems = listOf(
+    Person("mandardhar", L("ଐତିହାସିକ ଶାସକ", "ऐतिहासिक शासक", "Historical Ruler", "Ruler"), L("ରାଜା ମାନ୍ଦାରଧର ହରିଚନ୍ଦନ ମହାପାତ୍ର", "राजा मांदारधर हरिचंदन महापात्र", "Raja Mandardhar", "Raja Mandardhar"), L("ଶାସନ: ୧୬୭୧–୧୭୦୧। ପ୍ରମାଣିତ କ୍ରମର ପ୍ରଥମ ରାଜା।", "शासन: 1671–1701। प्रथम अभिलेखित शासक।", "Ruled 1671–1701 CE.", "Ruled 1671–1701 CE.")),
+    Person("chakradhar", L("ଶହୀଦ ସ୍ୱାଧୀନତା ସଂଗ୍ରାମୀ", "शहीद स्वतंत्रता सेनानी", "Martyr (1947)", "Martyr"), L("ଶହୀଦ ଚକ୍ରଧର ଜେନା (ଶ୍ୟାମସୁନ୍ଦରପୁର)", "शहीद चक्रधर जेना", "Shaheed Chakradhar Jena", "Chakradhar Jena"), L("ପ୍ରଜାମଣ୍ଡଳ ଲୋକଗୀତ ରଚୟିତା; ୧୯୪୭ ପୋଲିସ ଗୁଳିରେ ଶହୀଦ (ଭାରତ ସରକାରଙ୍କ ନଥି)।", "प्रजामंडल गीतकार; 1947 पुलिस गोलीबारी में शहीद (भारत सरकार अभिलेख)।", "Prajamandal folk poet; 1947 mein shaheed (Govt of India).", "Prajamandal folk poet; died in 1947 firing (Ministry of Culture).")),
+    Person("ananta", L("ଅନ୍ତିମ ଶାସକ (୧୯୨୧–୧୯୪୮)", "अंतिम शासक", "Last Ruler", "Last Ruler"), L("ରାଜା ଅନନ୍ତ ନାରାୟଣ ମାନସିଂହ", "राजा अनंत नारायण मानसिंह", "Raja Ananta Narayan", "Raja Ananta Narayan"), L("୧୯୦୮–୧୯୬୩। ୧ ଜାନୁଆରୀ ୧୯୪୮ ରେ ଭାରତୀୟ ସଂଘରେ ମିଶ୍ରଣ ସ୍ୱାକ୍ଷର।", "1908–1963। 1 जनवरी 1948 को विलय हस्ताक्षर।", "1908–1963; signed 1 Jan 1948 merger.", "1908–1963; signed accession on 1 Jan 1948.")),
+    Person("kanaklata", L("ଜନପ୍ରତିନିଧି", "जनप्रतिनिधि", "Representative", "Representative"), L("ରାଣୀ କନକଲତା ଦେବୀ", "रानी कनकलता देवी", "Rani Kanak Lata Devi", "Rani Kanak Lata Devi"), L("ଓଡ଼ିଶା ବିଧାନସଭାର ପୂର୍ବତନ ବିଧାୟିକା।", "ओडिशा विधानसभा की पूर्व विधायक।", "Former Odisha MLA.", "Former Odisha MLA.")),
+    Person("trilochan", L("ଜନପ୍ରତିନିଧି", "जनप्रतिनिधि", "Representative", "Representative"), L("ତ୍ରିଲୋଚନ ମାନସିଂହ", "त्रिलोचन मानसिंह", "Trilochan Mansingh", "Trilochan Mansingh"), L("୧୯୩୨–୨୦୦୭। ବଡ଼ମ୍ବା ବିଧାୟକ (୧୯୭୧–୮୦, ୧୯୯୦–୯୫)।", "1932–2007। बड़म्बा से पूर्व विधायक।", "1932–2007; Baramba MLA.", "1932–2007; former Baramba MLA.")),
+    Person("local", L("ସ୍ଥାନୀୟ ବ୍ୟକ୍ତିତ୍ୱ", "स्थानीय व्यक्तित्व", "Local Figures", "Local figures"), null, null),
+)
+EOF
