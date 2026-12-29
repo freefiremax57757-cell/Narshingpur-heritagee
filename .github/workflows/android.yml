@@ -12,7 +12,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android Licenses
+        run: |
+          set +o pipefail
+          yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -26,3 +29,4 @@ jobs:
         with:
           name: Narshingpur-Heritage-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
